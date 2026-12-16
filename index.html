@@ -236,12 +236,13 @@ $('ig').innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<img src="img/ig${n}.webp" alt="Post
 
 /* product dialog */
 const dlg=$('dlg');let dp,ds;
+const plink=id=>location.origin+location.pathname+'?p='+encodeURIComponent(id);
 function size(s){
  ds=s;const n=dp.sz[s];
  $('dSizes').querySelectorAll('.sz').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==s));
  {const r=dp.cat=='Camisas'||dp.cat=='Blusas';$('dStock').textContent=n==1?(r?'Só 1 peça nesse tamanho':'Só 1 par nesse tamanho'):`${n} ${r?'peças':'pares'} nesse tamanho`;}
- const t=`Olá! Quero a ${dp.n}, tamanho ${s}. Ainda tem?`;
- $('dMsg').textContent='“'+t+'”';$('dWa').href=wa(t);
+ const t=`Olá! Quero a ${dp.n}, tamanho ${s}. Ainda tem?`,u=plink(dp.id);
+ $('dMsg').textContent='“'+t+'”';$('dWa').href=wa(t+'\n'+u);
 }
 function open(id){
  dp=P.find(x=>x.id==id);if(!dp)return;
@@ -249,12 +250,16 @@ function open(id){
  $('dImg').src=dp.img;$('dImg').alt=dp.n;$('dSub').textContent=dp.sub;$('dName').textContent=dp.n;$('dPrice').textContent=brl(dp.p);
  $('dSizes').innerHTML=Object.entries(dp.sz).map(([k,v])=>`<button type="button" class="sz" data-s="${k}" ${v?'':'disabled'}>${k}</button>`).join('');
  size(Object.keys(dp.sz).find(k=>dp.sz[k]));
- dlg.showModal?dlg.showModal():dlg.setAttribute('open','');
+ if(!dlg.open)dlg.showModal?dlg.showModal():dlg.setAttribute('open','');
+ history.replaceState(null,'',plink(dp.id));
 }
 document.addEventListener('click',e=>{const c=e.target.closest('.pcard');if(c)open(c.dataset.id)});
 $('dSizes').addEventListener('click',e=>{const b=e.target.closest('.sz');if(b&&!b.disabled)size(b.dataset.s)});
 $('close').onclick=()=>dlg.close?dlg.close():dlg.removeAttribute('open');
 dlg.addEventListener('click',e=>{if(e.target==dlg)dlg.close()});
+dlg.addEventListener('close',()=>history.replaceState(null,'',location.pathname));
+/* link direto: ?p=id abre o produto */
+{const q=new URLSearchParams(location.search).get('p');if(q)open(q)}
 }
 </script>
 </body>
