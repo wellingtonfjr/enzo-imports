@@ -1,0 +1,69 @@
+/* Enzo Imports design system: tokens + components shared by every page */
+:root{
+  --night:#08080a; --pitch:#111114; --card:#17171b; --line:#2a2a30; --mute:#9a9aa3; --white:#f6f4f0;
+  --bone:#efebe4; --bone-ink:#151515;
+  --red:#e10600; --red-hot:#ff2a1f; --wa:#1fa855;
+  --glow:#e10600; /* each product overrides with its own colour */
+  --r-lg:28px; --r-md:18px; --r-sm:12px; --r-pill:999px;
+  --display:"Anton","Impact",sans-serif; --text:"Inter Tight",system-ui,sans-serif;
+  --gut:max(5vw,16px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--night);color:var(--white);font:16px/1.55 var(--text);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1;letter-spacing:-.01em;text-wrap:balance}
+.display{font-family:var(--display);font-weight:400;text-transform:uppercase;transform:skew(-7deg);letter-spacing:.005em}
+.wrap{max-width:1280px;margin:0 auto}
+.band{padding:clamp(40px,6vw,96px) var(--gut)}
+.label{font:600 13px var(--text);color:var(--mute)}
+.br::before{content:"[ "}.br::after{content:" ]"}
+
+/* pill nav (glass) */
+.nav{position:fixed;z-index:20;top:14px;left:var(--gut);right:var(--gut);display:flex;align-items:center;gap:18px;padding:8px 8px 8px 20px;border-radius:var(--r-pill);background:rgba(14,14,16,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.08)}
+.logo{font:400 22px/.86 var(--display);transform:skew(-8deg);text-decoration:none;white-space:nowrap}
+.logo i{font-style:normal;color:var(--red);display:block;font-size:14px;letter-spacing:.04em}
+.nav .links{display:flex;gap:4px;margin:0 auto;flex-wrap:wrap}
+.nav .links a{text-decoration:none;font-size:14px;font-weight:600;color:#cfcfd4;padding:8px 12px;border-radius:var(--r-pill)}
+.nav .links a:hover,.nav .links a.on{color:#fff;background:rgba(255,255,255,.08)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border-radius:var(--r-pill);font:700 15px var(--text);text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:19px;height:19px}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.16)}
+.btn-light{background:var(--white);color:#111}
+:focus-visible{outline:3px solid var(--red-hot);outline-offset:3px}
+
+/* product card: the product sits on a glow of its own colour */
+.pcard{position:relative;display:grid;grid-template-rows:auto 1fr;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;cursor:pointer;text-align:left;color:var(--white);font:inherit;padding:0;transition:border-color .3s,transform .3s}
+.pcard .stage{position:relative;aspect-ratio:1/1;display:grid;place-items:center;background:radial-gradient(60% 55% at 50% 58%,color-mix(in srgb,var(--glow) 55%,transparent),transparent 72%),linear-gradient(180deg,#1c1c21,#111114)}
+.pcard .stage img{width:82%;height:82%;object-fit:contain;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 98%);mask-image:linear-gradient(180deg,#000 72%,transparent 98%);filter:drop-shadow(0 22px 18px rgba(0,0,0,.55));transform:rotate(-6deg);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.pcard:hover{border-color:color-mix(in srgb,var(--glow) 60%,var(--line));transform:translateY(-4px)}
+.pcard:hover .stage img{transform:rotate(-12deg) scale(1.07)}
+.pcard .tag{position:absolute;top:12px;left:12px;font:700 12px var(--text);background:var(--red);color:#fff;padding:5px 10px;border-radius:var(--r-pill)}
+.pcard .info{padding:14px 16px 16px;display:grid;gap:4px}
+.pcard .info b{font-size:16px;line-height:1.2}
+.pcard .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.price{font:400 22px var(--display);white-space:nowrap}
+.dots{display:flex;gap:5px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--glow);box-shadow:0 0 10px var(--glow)}
+
+/* size chips */
+.sizes{display:flex;gap:8px;flex-wrap:wrap}
+.sz{min-width:52px;height:48px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--pitch);color:#fff;font:700 16px var(--text);cursor:pointer}
+.sz[aria-pressed=true]{background:var(--white);color:#111;border-color:var(--white)}
+.sz:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+
+/* floating WhatsApp pill */
+.float{position:fixed;z-index:19;left:50%;bottom:18px;transform:translate(-50%,140%);box-shadow:0 14px 40px rgba(0,0,0,.55);transition:transform .35s}
+.float.show{transform:translate(-50%,0)}
+
+/* slash: the red brush cut from the logo */
+.slash{position:absolute;background:var(--red);clip-path:polygon(0 55%,100% 0,95% 100%,3% 85%);pointer-events:none}
+
+@media(max-width:760px){.nav .links{display:none}.nav{justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
